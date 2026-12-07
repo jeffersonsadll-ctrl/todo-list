@@ -1,51 +1,112 @@
 dialog {
   box-sizing: border-box;
-  width: min(28rem, calc(100% - 2rem));
-  padding: 2rem;
-  border: 1px solid #e5e7eb;
-  border-radius: 1rem;
-  color: #1f2937;
-  background: #fff;
-  box-shadow: 0 1.5rem 4rem rgb(15 23 42 / 25%);
+  width: min(48rem, calc(100vw - 3rem));
+  margin: auto;
+  padding: 0.75rem 1.5rem 1.5rem;
+  border: 0;
+  border-radius: 2rem;
+  color: #fff;
+  background: #1e1e1e;
+  box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 35%);
 }
 
 dialog::backdrop {
-  background: rgb(15 23 42 / 60%);
-  backdrop-filter: blur(4px);
+  background: rgb(0 0 0 / 65%);
+  backdrop-filter: blur(1px);
 }
 
-dialog p {
-  margin: 0 0 1.5rem;
-  font-size: 1.125rem;
-  line-height: 1.6;
+.close-btn-wrapper {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0.75rem;
 }
 
-dialog button {
-  display: block;
-  margin-left: auto;
-  padding: 0.7rem 1.2rem;
+.close-btn {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  place-items: center;
   border: 0;
-  border-radius: 0.6rem;
   color: #fff;
-  background: #4f46e5;
+  background: transparent;
+  cursor: pointer;
+}
+
+.close-btn svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.item-input {
+  display: block;
+  box-sizing: border-box;
+  width: min(100%, 37rem);
+  min-height: 5rem;
+  margin: 0 auto;
+  padding: 1rem 2rem;
+  border: 2px solid #eaeaea;
+  border-radius: 999px;
+  color: #fff;
+  background: transparent;
   font: inherit;
+  font-size: clamp(1rem, 3vw, 1.5rem);
+  text-align: center;
+}
+
+.item-input::placeholder {
+  color: #eaeaea;
+  opacity: 1;
+}
+
+.save-btn {
+  display: block;
+  margin: 1rem auto 0;
+  min-width: 13rem;
+  padding: 1.45rem 2rem;
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  background: #8175eb;
+  font: inherit;
+  font-size: 1.5rem;
   font-weight: 600;
   cursor: pointer;
   transition: background-color 160ms ease, transform 160ms ease;
 }
 
-dialog button:hover {
-  background: #4338ca;
+.save-btn:hover {
+  background: #7164dd;
   transform: translateY(-1px);
 }
 
-dialog button:focus-visible {
+.close-btn:focus-visible,
+.item-input:focus-visible,
+.save-btn:focus-visible {
   outline: 3px solid #a5b4fc;
   outline-offset: 3px;
 }
 
+@media (max-width: 480px) {
+  dialog {
+    width: calc(100vw - 2rem);
+    padding: 0.5rem 1rem 1.25rem;
+  }
+
+  .item-input {
+    min-height: 3.75rem;
+    padding: 0.75rem 1rem;
+  }
+
+  .save-btn {
+    min-width: 0;
+    padding: 0.9rem 1.5rem;
+    font-size: 1.125rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  dialog button {
+  .save-btn {
     transition: none;
   }
 }
