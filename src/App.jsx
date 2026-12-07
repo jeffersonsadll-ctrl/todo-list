@@ -1,4 +1,5 @@
 import { ChecklistsWrapper } from "./components/ChecklistsWrapper"
+import Dialog from "./components/Dialog"
 import { Container } from "./components/Container"
 import { FabButton } from "./components/FabButton"
 import { Footer } from "./components/Footer"
@@ -54,7 +55,8 @@ function App() {
 
   return (
     <main>
-      <Container>
+      <Container>        
+        <Dialog />
         <Header>
           <Heading>
             <IconSchool /> Plano de estudos

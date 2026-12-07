@@ -1,0 +1,51 @@
+dialog {
+  box-sizing: border-box;
+  width: min(28rem, calc(100% - 2rem));
+  padding: 2rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 1rem;
+  color: #1f2937;
+  background: #fff;
+  box-shadow: 0 1.5rem 4rem rgb(15 23 42 / 25%);
+}
+
+dialog::backdrop {
+  background: rgb(15 23 42 / 60%);
+  backdrop-filter: blur(4px);
+}
+
+dialog p {
+  margin: 0 0 1.5rem;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+dialog button {
+  display: block;
+  margin-left: auto;
+  padding: 0.7rem 1.2rem;
+  border: 0;
+  border-radius: 0.6rem;
+  color: #fff;
+  background: #4f46e5;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+dialog button:hover {
+  background: #4338ca;
+  transform: translateY(-1px);
+}
+
+dialog button:focus-visible {
+  outline: 3px solid #a5b4fc;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog button {
+    transition: none;
+  }
+}
