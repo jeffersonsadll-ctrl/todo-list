@@ -1,9 +1,17 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import './dialog.style.css';
 
-function Dialog(){
+function Dialog({ isOpen, onClose }){
 
   const dialogRef = React.useRef();
+
+  useEffect(() => {
+    if(isOpen) {
+      openDialog();
+    } else {
+      closeDialog();
+    }
+  }, [isOpen, onClose]);
 
   function closeDialog() {
     if (dialogRef.current) {
@@ -20,10 +28,9 @@ function Dialog(){
   return (
     <React.Fragment>
       <dialog ref={dialogRef}>
-        <button onClick={closeDialog}>Close</button>
+        <button onClick={onClose}>Close</button>
         <p>this is a dialog</p>
       </dialog>
-      <button onClick={openDialog}>show the dialog</button>
     </React.Fragment>
   )
 

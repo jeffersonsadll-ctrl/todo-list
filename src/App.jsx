@@ -9,6 +9,7 @@ import { IconPlus, IconSchool } from "./components/icons"
 import { SubHeading } from "./components/SubHeading"
 import { ToDoItem } from "./components/ToDoItem"
 import { ToDoList } from "./components/ToDoList"
+import { useState } from "react"
 
 const todos = [
   {
@@ -53,10 +54,16 @@ const completed = [
 
 function App() {
 
+  const [stateDialog, setStateDialog] = useState();
+
+  function toogleStateDialog() {
+    setStateDialog(!stateDialog);
+    console.log("Dialog state:", !stateDialog);
+  }
+
   return (
     <main>
-      <Container>        
-        <Dialog />
+      <Container>   
         <Header>
           <Heading>
             <IconSchool /> Plano de estudos
@@ -76,7 +83,8 @@ function App() {
             })}
           </ToDoList>
           <Footer>
-            <FabButton>
+            <Dialog isOpen={stateDialog} onClose={toogleStateDialog} />
+            <FabButton onClick={toogleStateDialog}>
               <IconPlus />
             </FabButton>
           </Footer>
