@@ -10,6 +10,7 @@ import { SubHeading } from "./components/SubHeading"
 import { ToDoItem } from "./components/ToDoItem"
 import { ToDoList } from "./components/ToDoList"
 import { useState } from "react"
+import { ToDoForm } from "./components/ToDoForm"
 
 const todos = [
   {
@@ -35,9 +36,7 @@ const todos = [
     description: "Testes unitários com Jest",
     completed: false,
     createdAt: "2022-10-31"
-  }
-]
-const completed = [
+  },
   {
     id: 5,
     description: "Controle de inputs e formulários controlados",
@@ -55,10 +54,17 @@ const completed = [
 function App() {
 
   const [stateDialog, setStateDialog] = useState();
+  const [listTodos, setListTodos] = useState(todos);
 
   function toogleStateDialog() {
     setStateDialog(!stateDialog);
     console.log("Dialog state:", !stateDialog);
+  }
+
+  function addItem(description) {
+    console.log('New item description:', description);
+    setListTodos(prev => [...prev, { id: prev.length + 1, description, completed: false, createdAt: new Date().toISOString().split('T')[0] }]);
+    toogleStateDialog();
   }
 
   return (
@@ -72,18 +78,20 @@ function App() {
         <ChecklistsWrapper>
           <SubHeading>Para estudar</SubHeading>
           <ToDoList>
-            {todos.map(function (t) {
+            {listTodos.filter(t => !t.completed).map(function (t) {
               return <ToDoItem key={t.id} item={t} />
             })}
           </ToDoList>
           <SubHeading>Concluído</SubHeading>
           <ToDoList>
-            {completed.map(function (t) {
+            {listTodos.filter(t => t.completed).map(function (t) {
               return <ToDoItem key={t.id} item={t} />
             })}
           </ToDoList>
           <Footer>
-            <Dialog isOpen={stateDialog} onClose={toogleStateDialog} />
+            <Dialog isOpen={stateDialog} onClose={toogleStateDialog}>
+             <ToDoForm onSubmit={addItem} />
+            </Dialog>
             <FabButton onClick={toogleStateDialog}>
               <IconPlus />
             </FabButton>

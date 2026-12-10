@@ -38,51 +38,7 @@ dialog::backdrop {
   height: 1.25rem;
 }
 
-.item-input {
-  display: block;
-  box-sizing: border-box;
-  width: min(100%, 37rem);
-  min-height: 5rem;
-  margin: 0 auto;
-  padding: 1rem 2rem;
-  border: 2px solid #eaeaea;
-  border-radius: 999px;
-  color: #fff;
-  background: transparent;
-  font: inherit;
-  font-size: clamp(1rem, 3vw, 1.5rem);
-  text-align: center;
-}
-
-.item-input::placeholder {
-  color: #eaeaea;
-  opacity: 1;
-}
-
-.save-btn {
-  display: block;
-  margin: 1rem auto 0;
-  min-width: 13rem;
-  padding: 1.45rem 2rem;
-  border: 0;
-  border-radius: 999px;
-  color: #fff;
-  background: #8175eb;
-  font: inherit;
-  font-size: 1.5rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 160ms ease, transform 160ms ease;
-}
-
-.save-btn:hover {
-  background: #7164dd;
-  transform: translateY(-1px);
-}
-
-.close-btn:focus-visible,
-.item-input:focus-visible,
-.save-btn:focus-visible {
+.close-btn:focus-visible {
   outline: 3px solid #a5b4fc;
   outline-offset: 3px;
 }
@@ -91,22 +47,5 @@ dialog::backdrop {
   dialog {
     width: calc(100vw - 2rem);
     padding: 0.5rem 1rem 1.25rem;
-  }
-
-  .item-input {
-    min-height: 3.75rem;
-    padding: 0.75rem 1rem;
-  }
-
-  .save-btn {
-    min-width: 0;
-    padding: 0.9rem 1.5rem;
-    font-size: 1.125rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .save-btn {
-    transition: none;
   }
 }

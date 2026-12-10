@@ -1,0 +1,11 @@
+.todo-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+}
+
+.todo-form .save-button {
+  margin: 0;
+}

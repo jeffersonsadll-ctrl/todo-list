@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import './dialog.style.css';
 import { IconClose } from '../icons';
 
-function Dialog({ isOpen, onClose }){
+function Dialog({ isOpen, onClose, children }){
 
   const dialogRef = React.useRef();
 
@@ -30,6 +30,7 @@ function Dialog({ isOpen, onClose }){
     <React.Fragment>
       <dialog ref={dialogRef}>
         <div className="close-btn-wrapper">
+          
           <button
             className="close-btn"
             type="button"
@@ -39,15 +40,9 @@ function Dialog({ isOpen, onClose }){
             <IconClose />
           </button>
         </div>
-        <input
-          className="item-input"
-          type="text"
-          placeholder="Digite o item que deseja adicionar"
-          aria-label="Digite o item que deseja adicionar"
-        />
-        <button className="save-btn" type="button">
-          Salvar item
-        </button>
+
+        {children}
+
       </dialog>
     </React.Fragment>
   )
