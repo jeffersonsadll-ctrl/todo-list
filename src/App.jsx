@@ -67,6 +67,22 @@ function App() {
     toogleStateDialog();
   }
 
+  function toogleItemCompletion(item) {
+    setListTodos(prevListTodos => prevListTodos.map(plt => {
+      if( plt.id === item.id) {
+        return {
+          ...plt,
+          completed: !plt.completed
+        }
+      }
+      return plt;
+    }))
+  }
+
+  function removeItem(item) {
+    setListTodos(prevListTodos => prevListTodos.filter(plt => plt.id !== item.id));
+  }
+
   return (
     <main>
       <Container>   
@@ -79,13 +95,13 @@ function App() {
           <SubHeading>Para estudar</SubHeading>
           <ToDoList>
             {listTodos.filter(t => !t.completed).map(function (t) {
-              return <ToDoItem key={t.id} item={t} />
+              return <ToDoItem key={t.id} item={t} onToggleCompletion={toogleItemCompletion} onRemove={removeItem} />
             })}
           </ToDoList>
           <SubHeading>Concluído</SubHeading>
           <ToDoList>
             {listTodos.filter(t => t.completed).map(function (t) {
-              return <ToDoItem key={t.id} item={t} />
+              return <ToDoItem key={t.id} item={t} onToggleCompletion={toogleItemCompletion} onRemove={removeItem} />
             })}
           </ToDoList>
           <Footer>
